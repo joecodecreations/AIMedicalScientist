@@ -1,0 +1,63 @@
+{
+  "items": [
+    {
+      "type": "image",
+      "title": "File:Lung_cancer_histology.jpg",
+      "leadImage": true,
+      "caption": {
+        "text": "Histopathology of pulmonary adenocarcinoma."
+      },
+      "srcset": [
+        {
+          "src": "//upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Lung_cancer_histology.jpg/1200px-Lung_cancer_histology.jpg",
+          "scale": "2x"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "title": "File:NSCLC_diagram.svg",
+      "leadImage": false,
+      "srcset": [
+        {
+          "src": "//upload.wikimedia.org/wikipedia/commons/thumb/b/b2/NSCLC_diagram.svg/1200px-NSCLC_diagram.svg.png",
+          "scale": "2x"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "title": "File:Ambox_important_icon.svg",
+      "leadImage": false,
+      "srcset": []
+    },
+    {
+      "type": "image",
+      "title": "File:Wikipedia_logo_v2.svg",
+      "leadImage": false,
+      "srcset": []
+    },
+    {
+      "type": "image",
+      "title": "File:Tiny_thumbnail.png",
+      "leadImage": false,
+      "srcset": []
+    },
+    {
+      "type": "image",
+      "title": "File:Copyrighted_scan.jpg",
+      "leadImage": false,
+      "srcset": []
+    },
+    {
+      "type": "image",
+      "title": "File:Small_svg_chart.svg",
+      "leadImage": false,
+      "srcset": []
+    },
+    {
+      "type": "audio",
+      "title": "File:Pronunciation.ogg"
+    }
+  ]
+}

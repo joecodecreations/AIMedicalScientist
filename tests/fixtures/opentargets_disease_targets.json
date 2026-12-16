@@ -1,0 +1,34 @@
+{
+  "data": {
+    "disease": {
+      "associatedTargets": {
+        "rows": [
+          {
+            "score": 0.8921,
+            "target": {
+              "id": "ENSG00000146648",
+              "approvedSymbol": "EGFR",
+              "approvedName": "epidermal growth factor receptor"
+            }
+          },
+          {
+            "score": 0.8415,
+            "target": {
+              "id": "ENSG00000171094",
+              "approvedSymbol": "ALK",
+              "approvedName": "ALK receptor tyrosine kinase"
+            }
+          },
+          {
+            "score": 0.785,
+            "target": {
+              "id": "ENSG00000133703",
+              "approvedSymbol": "KRAS",
+              "approvedName": "KRAS proto-oncogene, GTPase"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

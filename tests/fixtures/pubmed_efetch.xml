@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE PubmedArticleSet PUBLIC "-//NLM//DTD PubMedArticle, 1st January 2024//EN" "https://dtd.nlm.nih.gov/ncbi/pubmed/out/pubmed_240101.dtd">
+<PubmedArticleSet>
+  <PubmedArticle>
+    <MedlineCitation Status="MEDLINE" Owner="NLM">
+      <PMID Version="1">38000001</PMID>
+      <Article PubModel="Print">
+        <Journal>
+          <Title>Journal of Clinical Oncology</Title>
+          <ISOAbbreviation>J Clin Oncol</ISOAbbreviation>
+          <JournalIssue CitedMedium="Print">
+            <PubDate>
+              <Year>2024</Year>
+              <Month>Mar</Month>
+            </PubDate>
+          </JournalIssue>
+        </Journal>
+        <ArticleTitle>Targeted Therapy Advances in Non-Small Cell Lung Cancer: A Systematic Review.</ArticleTitle>
+        <Abstract>
+          <AbstractText Label="BACKGROUND">Targeted therapies against EGFR and ALK alterations have transformed management of advanced non-small cell lung cancer.</AbstractText>
+          <AbstractText Label="METHODS">We systematically reviewed phase III randomized controlled trials published between 2019 and 2024.</AbstractText>
+          <AbstractText Label="RESULTS">Third-generation tyrosine kinase inhibitors significantly improved progression-free survival compared with standard chemotherapy.</AbstractText>
+          <AbstractText Label="UNLABELLED">Safety profiles remained manageable across cohorts.</AbstractText>
+        </Abstract>
+        <AuthorList CompleteYN="Y">
+          <Author ValidYN="Y">
+            <LastName>Smith</LastName>
+            <ForeName>Jane</ForeName>
+            <Initials>J</Initials>
+          </Author>
+          <Author ValidYN="Y">
+            <LastName>Patel</LastName>
+            <ForeName>Arjun</ForeName>
+          </Author>
+          <Author ValidYN="Y">
+            <CollectiveName>Thoracic Oncology Consortium</CollectiveName>
+          </Author>
+        </AuthorList>
+        <PublicationTypeList>
+          <PublicationType UI="D000078182">Systematic Review</PublicationType>
+          <PublicationType UI="D016454">Review</PublicationType>
+        </PublicationTypeList>
+      </Article>
+    </MedlineCitation>
+  </PubmedArticle>
+  <PubmedArticle>
+    <MedlineCitation Status="MEDLINE" Owner="NLM">
+      <PMID Version="1">38000002</PMID>
+      <Article PubModel="Print">
+        <Journal>
+          <ISOAbbreviation>N Engl J Med</ISOAbbreviation>
+          <JournalIssue CitedMedium="Print">
+            <PubDate>
+              <MedlineDate>2023 Jan-Feb</MedlineDate>
+            </PubDate>
+          </JournalIssue>
+        </Journal>
+        <ArticleTitle>Metformin Pharmacodynamics and AMPK Pathway Activation in Metabolic Disease.</ArticleTitle>
+        <Abstract>
+          <AbstractText>Metformin inhibits hepatic gluconeogenesis via mitochondrial complex I modulation and AMPK signaling in randomized cohorts.</AbstractText>
+        </Abstract>
+        <AuthorList CompleteYN="Y">
+          <Author ValidYN="Y">
+            <LastName>Chen</LastName>
+            <ForeName>Mei</ForeName>
+            <Initials>M</Initials>
+          </Author>
+          <Author ValidYN="Y">
+            <LastName>Gomez</LastName>
+            <ForeName>Luis</ForeName>
+            <Initials>L</Initials>
+          </Author>
+        </AuthorList>
+        <PublicationTypeList>
+          <PublicationType UI="D016449">Randomized Controlled Trial</PublicationType>
+          <PublicationType UI="D016428">Journal Article</PublicationType>
+        </PublicationTypeList>
+      </Article>
+    </MedlineCitation>
+  </PubmedArticle>
+</PubmedArticleSet>

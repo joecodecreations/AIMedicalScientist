@@ -1,0 +1,20 @@
+{
+  "InformationList": {
+    "Information": [
+      {
+        "CID": 4091,
+        "Title": "Metformin"
+      },
+      {
+        "CID": 4091,
+        "Description": "Metformin is a biguanide antihyperglycemic agent used as first-line oral therapy for type 2 diabetes mellitus.",
+        "DescriptionSourceName": "ChEBI"
+      },
+      {
+        "CID": 4091,
+        "Description": "It acts primarily by suppressing hepatic gluconeogenesis and improving peripheral insulin sensitivity.",
+        "DescriptionSourceName": "NCIt"
+      }
+    ]
+  }
+}

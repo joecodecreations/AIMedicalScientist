@@ -1,0 +1,10 @@
+{
+  "query": {
+    "search": [
+      {
+        "title": "Non-small-cell lung cancer",
+        "pageid": 12345
+      }
+    ]
+  }
+}

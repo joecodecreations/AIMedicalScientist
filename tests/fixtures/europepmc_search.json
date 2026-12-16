@@ -1,0 +1,30 @@
+{
+  "resultList": {
+    "result": [
+      {
+        "id": "38000001",
+        "source": "MED",
+        "pmid": "38000001",
+        "title": "Targeted therapy in NSCLC.",
+        "authorString": "Smith J, Patel A, Lee K.",
+        "journalTitle": "Lancet Oncology",
+        "pubYear": "2024",
+        "abstractText": "<b>Background:</b> EGFR inhibitors improve progression-free survival.",
+        "citedByCount": 142,
+        "isOpenAccess": "Y",
+        "pubTypeList": {"pubType": ["Review"]}
+      },
+      {
+        "id": "PMC9988776",
+        "source": "PMC",
+        "title": "Open-access biomarker atlas",
+        "authorString": "Chen M.",
+        "journalTitle": "Nature Medicine",
+        "pubYear": "2023",
+        "abstractText": "Comprehensive spatial transcriptomics analysis.",
+        "citedByCount": 55,
+        "isOpenAccess": "N"
+      }
+    ]
+  }
+}

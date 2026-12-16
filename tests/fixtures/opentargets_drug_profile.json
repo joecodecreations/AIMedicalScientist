@@ -1,0 +1,34 @@
+{
+  "data": {
+    "drug": {
+      "name": "METFORMIN",
+      "drugType": "Small molecule",
+      "maximumClinicalStage": "APPROVAL",
+      "mechanismsOfAction": {
+        "rows": [
+          {
+            "mechanismOfAction": "AMP-activated protein kinase activator",
+            "targets": [{"approvedSymbol": "PRKAA1"}]
+          },
+          {
+            "mechanismOfAction": "Mitochondrial complex I inhibitor",
+            "targets": [{"approvedSymbol": "MT-ND1"}]
+          }
+        ]
+      },
+      "indications": {
+        "count": 2,
+        "rows": [
+          {
+            "maxClinicalStage": "APPROVAL",
+            "disease": {"name": "type 2 diabetes mellitus"}
+          },
+          {
+            "maxClinicalStage": "PHASE_3",
+            "disease": {"name": "polycystic ovary syndrome"}
+          }
+        ]
+      }
+    }
+  }
+}

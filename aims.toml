@@ -1,0 +1,48 @@
+# A.I. Medical Scientist (AIMS) v2 configuration
+# Pass with: aims research --config aims.toml
+
+[report]
+topic = "Lung Cancer"
+mode = "medical" # "medical" or "research"
+max_sources = 8
+formats = ["pdf", "html", "md", "json"]
+out_dir = "reports"
+use_cache = true
+
+[llm]
+# provider = "auto"  # auto | anthropic | openai | mock | none
+# model = ""         # leave unset for provider default
+
+[sections]
+# Set any section key to false to skip it.
+overview = true
+symptoms = true
+typical_causes = true
+non_typical_causes = true
+known_genetic_markers = true
+speculative_genetic_markers = true
+symptomatic_treatments = true
+curative_treatments = true
+preventative_measures = true
+recent_research = true
+clinical_trials = true
+
+# Research-mode sections (ignored in medical mode)
+mechanism_of_action = true
+established_uses = true
+speculative_uses = true
+dosage_administration = true
+toxicity = true
+overdose_poison_control = true
+interactions = true
+adverse_effects = true
+
+[categories]
+# Treatment categories included in medical mode treatment sections
+rx = true
+vitamins = true
+surgery = true
+genetics = true
+nutritional = true
+alternative = true
+homeopathic = true

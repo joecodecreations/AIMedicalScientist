@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ report.topic }} — A.I. Medical Scientist Report</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-alt: #f4f2ec;
+      --border: #e5e2dc;
+      --text: #191919;
+      --text-muted: #666666;
+      --accent: #1d5bbf;
+      --accent-soft: #eef4fc;
+      --radius: 10px;
+      --shadow: 0 1px 2px rgba(25, 25, 25, 0.04), 0 4px 12px rgba(25, 25, 25, 0.03);
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Charter, Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --badge-established-bg: #e6f6ef;
+      --badge-established-fg: #0b6b49;
+      --badge-established-bd: #a7e3c9;
+
+      --badge-emerging-bg: #e8f1fc;
+      --badge-emerging-fg: #1b5299;
+      --badge-emerging-bd: #b3d0f5;
+
+      --badge-speculative-bg: #fdf5e4;
+      --badge-speculative-fg: #8c5c00;
+      --badge-speculative-bd: #f0d394;
+
+      --badge-insufficient-bg: #f1f3f5;
+      --badge-insufficient-fg: #4b5563;
+      --badge-insufficient-bd: #d1d5db;
+
+      --warn-bg: #fef2f2;
+      --warn-fg: #991b1b;
+      --warn-bd: #fca5a5;
+
+      --note-bg: #fffbeb;
+      --note-fg: #92400e;
+      --note-bd: #fde68a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111317;
+        --surface: #191c22;
+        --surface-alt: #222730;
+        --border: #2e3440;
+        --text: #eceef2;
+        --text-muted: #9aa3b2;
+        --accent: #6aa6ff;
+        --accent-soft: #17243b;
+        --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+
+        --badge-established-bg: #082e21;
+        --badge-established-fg: #6ee7b7;
+        --badge-established-bd: #125c42;
+
+        --badge-emerging-bg: #142642;
+        --badge-emerging-fg: #93c5fd;
+        --badge-emerging-bd: #24477d;
+
+        --badge-speculative-bg: #3b2806;
+        --badge-speculative-fg: #fcd34d;
+        --badge-speculative-bd: #78520e;
+
+        --badge-insufficient-bg: #222730;
+        --badge-insufficient-fg: #cbd5e1;
+        --badge-insufficient-bd: #475569;
+
+        --warn-bg: #3b1010;
+        --warn-fg: #fca5a5;
+        --warn-bd: #7f1d1d;
+
+        --note-bg: #362506;
+        --note-fg: #fde68a;
+        --note-bd: #78520e;
+      }
+
+      .chart-svg svg text[fill="#191919"] { fill: #eceef2; }
+      .chart-svg svg text[fill="#666666"] { fill: #9aa3b2; }
+      .chart-svg svg line[stroke="#e5e7eb"] { stroke: #2e3440; }
+      .chart-svg svg line[stroke="#d1d5db"] { stroke: #4b5563; }
+      .chart-svg svg circle[fill="#ffffff"] { fill: #191c22; }
+      .chart-svg svg circle[stroke="#ffffff"] { stroke: #191c22; }
+      .chart-svg svg path[stroke="#ffffff"] { stroke: #191c22; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .bottom-line-text {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-banner {
+      display: block;
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-credit {
+      padding: 8px 28px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-body { padding: 26px 28px 24px; }
+
+    .kicker {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+      line-height: 1.15;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 1.12rem;
+      color: var(--text);
+    }
+
+    .section-desc {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    .bottom-line {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .bottom-line-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin: 0 0 4px;
+    }
+
+    .bottom-line-text {
+      margin: 0;
+      font-size: 1.18rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .insight-group { margin-top: 16px; }
+    .insight-group-title {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .insight-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .insight-card-title {
+      font-weight: 650;
+      font-size: 0.98rem;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .insight-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .key-numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .key-number-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .key-number-value {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .key-number-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .key-number-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .chart-card {
+      margin: 16px 0;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .chart-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin: 0 0 2px;
+      color: var(--text);
+    }
+
+    .chart-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    .chart-svg { margin: 6px 0; }
+
+    .chart-source {
+      margin-top: 8px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .figure-block {
+      margin: 18px 0;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .figure-block img {
+      max-width: 100%;
+      max-height: 420px;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-block figcaption {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: left;
+    }
+
+    .figure-caption-main {
+      color: var(--text);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .gallery-grid .figure-block { margin: 0; }
+
+    .toc-list {
+      columns: 2 240px;
+      column-gap: 24px;
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+    }
+
+    .toc-list li {
+      break-inside: avoid;
+      padding: 4px 0;
+      font-size: 0.94rem;
+    }
+
+    .status-banner, .caveat-banner {
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0 16px;
+      font-size: 0.9rem;
+      border: 1px solid var(--note-bd);
+      background: var(--note-bg);
+      color: var(--note-fg);
+    }
+
+    .status-banner.status-error,
+    .status-banner.status-refused {
+      border-color: var(--warn-bd);
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+    }
+
+    .finding {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 14px 0;
+      background: var(--bg);
+    }
+
+    .finding-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 8px;
+    }
+
+    .finding-title {
+      margin: 0;
+      font-size: 1.03rem;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-established { background: var(--badge-established-bg); color: var(--badge-established-fg); border-color: var(--badge-established-bd); }
+    .badge-emerging { background: var(--badge-emerging-bg); color: var(--badge-emerging-fg); border-color: var(--badge-emerging-bd); }
+    .badge-speculative { background: var(--badge-speculative-bg); color: var(--badge-speculative-fg); border-color: var(--badge-speculative-bd); }
+    .badge-insufficient { background: var(--badge-insufficient-bg); color: var(--badge-insufficient-fg); border-color: var(--badge-insufficient-bd); }
+
+    .unverified-flag {
+      display: inline-block;
+      margin: 4px 0 10px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      border: 1px solid var(--warn-bd);
+    }
+
+    .finding-summary { margin: 0 0 8px; }
+    .finding-details { margin: 8px 0 0; padding-left: 20px; }
+    .finding-details li { margin: 4px 0; }
+
+    .cites { font-size: 0.84rem; font-weight: 600; margin-left: 6px; }
+    .cites a { margin-right: 3px; }
+
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .num-col { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .ref-list { margin: 12px 0 0; padding-left: 24px; }
+    .ref-list li { margin: 8px 0; font-size: 0.91rem; }
+
+    .ref-id {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    .ref-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin-left: 5px;
+      vertical-align: baseline;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value { font-size: 1.2rem; font-weight: 700; margin-top: 2px; }
+
+    .disclaimer { font-size: 0.9rem; color: var(--text-muted); }
+    .disclaimer p { margin: 0 0 10px; }
+    .disclaimer p:last-child { margin-bottom: 0; }
+
+    .footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 12px 12px 40px; }
+      .hero-body, .card { padding: 16px; }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #191919;
+        font-size: 10.5pt;
+      }
+      .container { max-width: none; padding: 0; }
+      .hero, .card, .finding, .chart-card, .figure-block, .key-number-tile {
+        box-shadow: none;
+        border-color: #d1d5db;
+        break-inside: avoid;
+      }
+      a { color: #1d5bbf; text-decoration: underline; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      {% if header_data_uri %}
+      <img class="hero-banner" src="{{ header_data_uri }}" alt="{{ hero_image.alt if hero_image else 'A.I. Medical Scientist banner' }}">
+      {% endif %}
+      {% if hero_image %}
+      <div class="hero-credit">
+        <span>{{ hero_image.caption }}</span>
+        {% if hero_image.credit %} · Credit: {{ hero_image.credit }}{% endif %}
+        {% if hero_image.license %}
+          · License:
+          {% if hero_image.license_url %}
+          <a href="{{ hero_image.license_url }}" target="_blank" rel="noopener noreferrer">{{ hero_image.license }}</a>
+          {% else %}
+          {{ hero_image.license }}
+          {% endif %}
+        {% endif %}
+        {% if hero_image.source_url %}
+          · <a href="{{ hero_image.source_url }}" target="_blank" rel="noopener noreferrer">Source</a>
+        {% endif %}
+      </div>
+      {% endif %}
+      <div class="hero-body">
+        <p class="kicker">A.I. Medical Scientist Report</p>
+        <h1>{{ report.topic }}</h1>
+        <div class="meta-row">
+          <span class="meta-pill"><strong>Mode:</strong> {{ mode_label }}</span>
+          <span class="meta-pill"><strong>Generated:</strong> {{ date_label }}</span>
+          <span class="meta-pill"><strong>Model:</strong> {{ model_label }}</span>
+        </div>
+      </div>
+    </header>
+
+    {% if has_insights %}
+    <section class="card" id="insights">
+      <h2>Bottom Line &amp; Insights</h2>
+      {% if insights_headline %}
+      <div class="bottom-line">
+        <div class="bottom-line-label">Bottom line</div>
+        <p class="bottom-line-text">{{ insights_headline }}</p>
+      </div>
+      {% endif %}
+      {% for group in insight_groups %}
+      <div class="insight-group">
+        <div class="insight-group-title">{{ group.label }}</div>
+        <div class="insight-grid">
+          {% for item in group.items %}
+          <article class="insight-card">
+            <div class="insight-card-title">
+              {{ item.title }}
+              {% if item.citations %}
+              <span class="cites">
+                {% for num in item.citations %}<a href="#ref-{{ num }}">[{{ num }}]</a>{% endfor %}
+              </span>
+              {% endif %}
+            </div>
+            {% if item.unverified %}
+            <div class="unverified-flag">Not supported by a retrieved source</div>
+            {% endif %}
+            <p>{{ item.text }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if key_numbers %}
+    <section class="key-numbers-grid" aria-label="Key numbers">
+      {% for kn in key_numbers %}
+      <div class="key-number-tile">
+        <div class="key-number-value">{{ kn.value }}</div>
+        <div class="key-number-label">{{ kn.label }}</div>
+        {% if kn.note %}
+        <div class="key-number-note">{{ kn.note }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if report_charts %}
+    <section class="card" id="charts">
+      <h2>At a Glance</h2>
+      {% for chart in report_charts %}
+      <figure class="chart-card" id="chart-{{ chart.id }}">
+        <div class="chart-title">{{ chart.title }}</div>
+        {% if chart.subtitle %}
+        <div class="chart-subtitle">{{ chart.subtitle }}</div>
+        {% endif %}
+        <div class="chart-svg">{{ chart.svg | safe }}</div>
+        {% if chart.source_note %}
+        <figcaption class="chart-source">{{ chart.source_note }}</figcaption>
+        {% endif %}
+      </figure>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if patient_resources %}
+    <section class="card" id="patient-resources">
+      <h2>In Plain Language</h2>
+      {% for res in patient_resources %}
+      <article class="finding">
+        <div class="finding-header">
+          <div class="finding-title">
+            {% if res.url %}
+            <a href="{{ res.url }}" target="_blank" rel="noopener noreferrer">{{ res.title }}</a>
+            {% else %}
+            {{ res.title }}
+            {% endif %}
+          </div>
+        </div>
+        {% if res.summary %}
+        <p class="finding-summary">{{ res.summary }}</p>
+        {% endif %}
+      </article>
+      {% endfor %}
+      <p class="chart-source">Credit: {{ medlineplus_credit }}</p>
+    </section>
+    {% endif %}
+
+    <nav class="card" id="toc" aria-label="Table of Contents">
+      <h2>Table of Contents</h2>
+      <ul class="toc-list">
+        {% if has_insights %}
+        <li><a href="#insights">Bottom Line &amp; Insights</a></li>
+        {% endif %}
+        {% if report_charts %}
+        <li><a href="#charts">At a Glance</a></li>
+        {% endif %}
+        {% if patient_resources %}
+        <li><a href="#patient-resources">In Plain Language ({{ patient_resources | length }})</a></li>
+        {% endif %}
+        {% if report.overview %}
+        <li><a href="#overview">Overview</a></li>
+        {% endif %}
+        {% for sec in sections %}
+        <li><a href="#{{ sec.anchor }}">{{ sec.title }}</a></li>
+        {% endfor %}
+        {% if pipeline_groups %}
+        <li><a href="#treatment-pipeline">Treatment Pipeline ({{ pipeline_count }})</a></li>
+        {% endif %}
+        {% if approvals %}
+        <li><a href="#fda-approvals">FDA Approvals ({{ approvals | length }})</a></li>
+        {% endif %}
+        {% if funded_projects %}
+        <li><a href="#funded-research">Funded Research ({{ funded_projects | length }})</a></li>
+        {% endif %}
+        {% if compound_rows %}
+        <li><a href="#compound">Compound Facts</a></li>
+        {% endif %}
+        {% if gene_associations %}
+        <li><a href="#gene-associations">Gene Associations ({{ gene_associations | length }})</a></li>
+        {% endif %}
+        {% if known_drugs %}
+        <li><a href="#known-drugs">Known Drugs ({{ known_drugs | length }})</a></li>
+        {% endif %}
+        {% if adverse_events %}
+        <li><a href="#adverse-events">Adverse-Event Reports ({{ adverse_events | length }})</a></li>
+        {% endif %}
+        {% if report.trials %}
+        <li><a href="#trials">Clinical Trials ({{ report.trials | length }})</a></li>
+        {% endif %}
+        {% if gallery_images %}
+        <li><a href="#gallery">Image Gallery ({{ gallery_images | length }})</a></li>
+        {% endif %}
+        {% if references %}
+        <li><a href="#references">References ({{ references | length }})</a></li>
+        {% endif %}
+        <li><a href="#stats">Report Statistics</a></li>
+        <li><a href="#disclaimer">Disclaimer &amp; Disclosure</a></li>
+      </ul>
+    </nav>
+
+    {% if report.overview %}
+    <section class="card" id="overview">
+      <h2>Overview</h2>
+      <p>{{ report.overview }}</p>
+    </section>
+    {% endif %}
+
+    {% for sec in sections %}
+    <section class="card" id="{{ sec.anchor }}">
+      <h2>{{ sec.title }}</h2>
+      {% if sec.description %}
+      <p class="section-desc">{{ sec.description }}</p>
+      {% endif %}
+
+      {% if sec.status_note %}
+      <div class="status-banner status-{{ sec.status }}">
+        <strong>Status ({{ sec.status }}):</strong> {{ sec.status_note }}
+      </div>
+      {% endif %}
+
+      {% if sec.summary %}
+      <p>{{ sec.summary }}</p>
+      {% endif %}
+
+      {% for chart in sec.charts %}
+      <figure class="chart-card" id="chart-{{ chart.id }}">
+        <div class="chart-title">{{ chart.title }}</div>
+        {% if chart.subtitle %}
+        <div class="chart-subtitle">{{ chart.subtitle }}</div>
+        {% endif %}
+        <div class="chart-svg">{{ chart.svg | safe }}</div>
+        {% if chart.source_note %}
+        <figcaption class="chart-source">{{ chart.source_note }}</figcaption>
+        {% endif %}
+      </figure>
+      {% endfor %}
+
+      {% for img in sec.images %}
+      <figure class="figure-block">
+        <img src="{{ img.src }}" alt="{{ img.alt }}">
+        <figcaption>
+          <span class="figure-caption-main">{{ img.caption }}</span>
+          {% if img.credit %}Credit: {{ img.credit }}{% endif %}
+          {% if img.license %}
+            {% if img.credit %} · {% endif %}License:
+            {% if img.license_url %}
+            <a href="{{ img.license_url }}" target="_blank" rel="noopener noreferrer">{{ img.license }}</a>
+            {% else %}
+            {{ img.license }}
+            {% endif %}
+          {% endif %}
+          {% if img.source_url %}
+            {% if img.credit or img.license %} · {% endif %}<a href="{{ img.source_url }}" target="_blank" rel="noopener noreferrer">Source</a>
+          {% endif %}
+        </figcaption>
+      </figure>
+      {% endfor %}
+
+      {% for group in sec.groups %}
+        {% if group.label %}
+        <h3>{{ group.label }}</h3>
+        {% endif %}
+        {% for finding in group.findings %}
+        <article class="finding">
+          <div class="finding-header">
+            <div class="finding-title">
+              {{ finding.title }}
+              {% if finding.citations %}
+              <span class="cites">
+                {% for num in finding.citations %}<a href="#ref-{{ num }}">[{{ num }}]</a>{% endfor %}
+              </span>
+              {% endif %}
+            </div>
+            <span class="badge badge-{{ finding.evidence_level }}">{{ finding.evidence_label }}</span>
+          </div>
+          {% if finding.unverified %}
+          <div class="unverified-flag">Not supported by a retrieved source</div>
+          {% endif %}
+          {% if finding.summary %}
+          <p class="finding-summary">{{ finding.summary }}</p>
+          {% endif %}
+          {% if finding.details %}
+          <ul class="finding-details">
+            {% for detail in finding.details %}
+            <li>{{ detail }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+        {% endfor %}
+      {% endfor %}
+
+      {% if not sec.has_findings and not sec.status_note %}
+      <p class="section-desc">No findings recorded for this section.</p>
+      {% endif %}
+    </section>
+    {% endfor %}
+
+    {% if pipeline_groups %}
+    <section class="card" id="treatment-pipeline">
+      <h2>Treatment Pipeline</h2>
+      <div class="caveat-banner">
+        <strong>Caveat:</strong> {{ pipeline_caveat }}
+      </div>
+      {% for group in pipeline_groups %}
+      <h3>{{ group.phase }}</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>NCT ID</th>
+              <th>Title</th>
+              <th>Interventions</th>
+              <th>Sponsor</th>
+              <th>Status</th>
+              <th>Primary Completion</th>
+              <th>Results Posted</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for pt in group.trials %}
+            <tr>
+              <td>
+                {% if pt.url %}
+                <a href="{{ pt.url }}" target="_blank" rel="noopener noreferrer">{{ pt.nct_id }}</a>
+                {% else %}
+                {{ pt.nct_id }}
+                {% endif %}
+              </td>
+              <td>{{ pt.title }}</td>
+              <td>{{ pt.interventions }}</td>
+              <td>{{ pt.sponsor }}</td>
+              <td>{{ pt.status }}</td>
+              <td>{{ pt.completion_date }}</td>
+              <td>{{ pt.results_posted }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if approvals %}
+    <section class="card" id="fda-approvals">
+      <h2>FDA Approvals</h2>
+      <div class="caveat-banner">
+        <strong>Caveat:</strong> {{ fda_approvals_caveat }}
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Brand (Generic)</th>
+              <th>Sponsor</th>
+              <th>Application</th>
+              <th>Original Approval</th>
+              <th>Latest Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for app in approvals %}
+            <tr>
+              <td><strong>{{ app.drug_label }}</strong></td>
+              <td>{{ app.sponsor }}</td>
+              <td>
+                {% if app.url %}
+                <a href="{{ app.url }}" target="_blank" rel="noopener noreferrer">{{ app.application_number }}</a>
+                {% else %}
+                {{ app.application_number }}
+                {% endif %}
+              </td>
+              <td>{{ app.approval_date }}</td>
+              <td>{{ app.latest_action }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if funded_projects %}
+    <section class="card" id="funded-research">
+      <h2>Funded Research</h2>
+      {% if funded_total_label %}
+      <p><strong>Total NIH funding:</strong> {{ funded_total_label }}</p>
+      {% endif %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Organisation</th>
+              <th>Institute</th>
+              <th>Fiscal Year</th>
+              <th class="num-col">Award</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for proj in funded_projects %}
+            <tr>
+              <td>
+                {% if proj.url %}
+                <a href="{{ proj.url }}" target="_blank" rel="noopener noreferrer">{{ proj.title }}</a>
+                {% else %}
+                {{ proj.title }}
+                {% endif %}
+              </td>
+              <td>{{ proj.organization }}</td>
+              <td>{{ proj.institute }}</td>
+              <td>{{ proj.fiscal_year }}</td>
+              <td class="num-col">{{ proj.award }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if compound_rows %}
+    <section class="card" id="compound">
+      <h2>Compound Facts</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for label, value in compound_rows %}
+            <tr>
+              <td><strong>{{ label }}</strong></td>
+              <td>
+                {% if label == "PubChem Record" and (value.startswith("http://") or value.startswith("https://")) %}
+                <a href="{{ value }}" target="_blank" rel="noopener noreferrer">{{ value }}</a>
+                {% else %}
+                {{ value }}
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if gene_associations %}
+    <section class="card" id="gene-associations">
+      <h2>Gene Associations</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Name</th>
+              <th class="num-col">Score</th>
+              <th>Ensembl ID</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for g in gene_associations %}
+            <tr>
+              <td>
+                {% if g.url %}
+                <a href="{{ g.url }}" target="_blank" rel="noopener noreferrer"><strong>{{ g.symbol }}</strong></a>
+                {% else %}
+                <strong>{{ g.symbol }}</strong>
+                {% endif %}
+              </td>
+              <td>{{ g.name }}</td>
+              <td class="num-col">{{ g.score }}</td>
+              <td><span class="ref-id">{{ g.ensembl_id }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if known_drugs %}
+    <section class="card" id="known-drugs">
+      <h2>Known Drugs</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Drug</th>
+              <th>Type</th>
+              <th>Mechanism</th>
+              <th>Max Phase</th>
+              <th>Target</th>
+              <th>Indication</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for d in known_drugs %}
+            <tr>
+              <td>
+                {% if d.url %}
+                <a href="{{ d.url }}" target="_blank" rel="noopener noreferrer"><strong>{{ d.name }}</strong></a>
+                {% else %}
+                <strong>{{ d.name }}</strong>
+                {% endif %}
+              </td>
+              <td>{{ d.drug_type }}</td>
+              <td>{{ d.mechanism }}</td>
+              <td>{{ d.max_phase }}</td>
+              <td>{{ d.target }}</td>
+              <td>{{ d.indication }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if adverse_events %}
+    <section class="card" id="adverse-events">
+      <h2>Adverse-Event Reports (FAERS)</h2>
+      <div class="caveat-banner">
+        <strong>Caveat:</strong> {{ faers_caveat }}
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Reaction Term</th>
+              <th class="num-col">Reports</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ae in adverse_events %}
+            <tr>
+              <td>{{ ae.term }}</td>
+              <td class="num-col">{{ ae.count }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if report.trials %}
+    <section class="card" id="trials">
+      <h2>Clinical Trials</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>NCT ID</th>
+              <th>Title</th>
+              <th>Status</th>
+              <th>Phases</th>
+              <th>Interventions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for trial in report.trials %}
+            <tr>
+              <td>
+                {% if trial.url %}
+                <a href="{{ trial.url }}" target="_blank" rel="noopener noreferrer">{{ trial.nct_id }}</a>
+                {% else %}
+                {{ trial.nct_id }}
+                {% endif %}
+              </td>
+              <td>{{ trial.title }}</td>
+              <td>{{ trial.status }}</td>
+              <td>{{ trial.phases | join(", ") if trial.phases else "N/A" }}</td>
+              <td>{{ trial.interventions | join(", ") if trial.interventions else "N/A" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if gallery_images %}
+    <section class="card" id="gallery">
+      <h2>Image Gallery</h2>
+      <div class="gallery-grid">
+        {% for img in gallery_images %}
+        <figure class="figure-block">
+          <img src="{{ img.src }}" alt="{{ img.alt }}">
+          <figcaption>
+            <span class="figure-caption-main">{{ img.caption }}</span>
+            {% if img.credit %}Credit: {{ img.credit }}{% endif %}
+            {% if img.license %}
+              {% if img.credit %} · {% endif %}License:
+              {% if img.license_url %}
+              <a href="{{ img.license_url }}" target="_blank" rel="noopener noreferrer">{{ img.license }}</a>
+              {% else %}
+              {{ img.license }}
+              {% endif %}
+            {% endif %}
+            {% if img.source_url %}
+              {% if img.credit or img.license %} · {% endif %}<a href="{{ img.source_url }}" target="_blank" rel="noopener noreferrer">Source</a>
+            {% endif %}
+          </figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if references %}
+    <section class="card" id="references">
+      <h2>References</h2>
+      <ol class="ref-list">
+        {% for ref in references %}
+        <li id="ref-{{ ref.number }}">
+          {% if ref.url %}
+          <a href="{{ ref.url }}" target="_blank" rel="noopener noreferrer">{{ ref.title }}</a>
+          {% else %}
+          {{ ref.title }}
+          {% endif %}
+          {% if ref.authors %}. {{ ref.authors }}{% endif %}
+          {% if ref.journal %}. <em>{{ ref.journal }}</em>{% endif %}
+          {% if ref.year %} ({{ ref.year }}){% endif %}
+          <span class="ref-id">{{ ref.id }}</span>
+          {% for tag in ref.tags %}
+          <span class="ref-tag">{{ tag }}</span>
+          {% endfor %}
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    <section class="card" id="stats">
+      <h2>Report Statistics</h2>
+      <div class="stats-grid">
+        {% for label, value in stat_items %}
+        <div class="stat-box">
+          <div class="stat-label">{{ label }}</div>
+          <div class="stat-value">{{ value }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="card disclaimer" id="disclaimer">
+      <h2>Disclaimer &amp; Disclosure</h2>
+      {% for para in disclaimer_paragraphs %}
+      <p>{{ para }}</p>
+      {% endfor %}
+    </section>
+
+    <footer class="footer">
+      Generated by A.I. Medical Scientist · MIT License ·
+      <a href="https://github.com/joecodecreations/AIMedicalScientist" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>

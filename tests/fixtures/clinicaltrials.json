@@ -1,0 +1,73 @@
+{
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05000001",
+          "briefTitle": "Phase 3 Study of Targeted Therapy in Advanced Lung Cancer",
+          "officialTitle": "A Randomized Phase 3 Trial Evaluating Targeted Therapy Versus Standard Care"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING"
+        },
+        "designModule": {
+          "phases": [
+            "PHASE3"
+          ]
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Non-Small Cell Lung Cancer"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Osimertinib"
+            },
+            {
+              "type": "DRUG",
+              "name": "Carboplatin"
+            }
+          ]
+        },
+        "descriptionModule": {
+          "briefSummary": "This study evaluates progression-free survival and safety of targeted combination therapy."
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05000002",
+          "briefTitle": "Metformin Dose-Response Biomarker Trial"
+        },
+        "statusModule": {
+          "overallStatus": "COMPLETED"
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Type 2 Diabetes Mellitus"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Metformin Hydrochloride"
+            }
+          ]
+        },
+        "descriptionModule": {
+          "briefSummary": "Evaluates glycemic response and gastrointestinal tolerability across dosing schedules."
+        }
+      }
+    }
+  ]
+}

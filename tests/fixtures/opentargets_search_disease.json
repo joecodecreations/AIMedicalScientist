@@ -1,0 +1,13 @@
+{
+  "data": {
+    "search": {
+      "hits": [
+        {
+          "id": "EFO_0003060",
+          "name": "non-small cell lung carcinoma",
+          "entity": "disease"
+        }
+      ]
+    }
+  }
+}

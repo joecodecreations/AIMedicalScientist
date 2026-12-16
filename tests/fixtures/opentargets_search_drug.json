@@ -1,0 +1,13 @@
+{
+  "data": {
+    "search": {
+      "hits": [
+        {
+          "id": "CHEMBL1431",
+          "name": "METFORMIN",
+          "entity": "drug"
+        }
+      ]
+    }
+  }
+}

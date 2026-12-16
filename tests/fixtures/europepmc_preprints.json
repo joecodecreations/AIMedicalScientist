@@ -1,0 +1,17 @@
+{
+  "resultList": {
+    "result": [
+      {
+        "id": "PPR812345",
+        "source": "PPR",
+        "title": "Single-cell profiling of EGFR resistance",
+        "authorString": "Kim S, Rao P.",
+        "journalTitle": "bioRxiv",
+        "pubYear": "2025",
+        "abstractText": "Early preprint describing resistance pathways.",
+        "citedByCount": 3,
+        "isOpenAccess": "Y"
+      }
+    ]
+  }
+}

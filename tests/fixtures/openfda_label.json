@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "disclaimer": "openFDA test fixture",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 1
+    }
+  },
+  "results": [
+    {
+      "set_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "effective_time": "20240215",
+      "openfda": {
+        "brand_name": [
+          "GLUCOPHAGE"
+        ],
+        "generic_name": [
+          "METFORMIN HYDROCHLORIDE"
+        ]
+      },
+      "indications_and_usage": [
+        "Metformin hydrochloride is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients with type 2 diabetes mellitus."
+      ],
+      "dosage_and_administration": [
+        "Starting dose is 500 mg orally twice a day or 850 mg once a day, given with meals. Maximum recommended daily dose is 2550 mg in adults."
+      ],
+      "boxed_warning": [
+        "WARNING: LACTIC ACIDOSIS. Postmarketing cases of metformin-associated lactic acidosis have resulted in death, hypothermia, hypotension, and resistant bradyarrhythmias."
+      ],
+      "warnings": [
+        "Assess renal function (eGFR) prior to initiation and periodically thereafter."
+      ],
+      "contraindications": [
+        "Severe renal impairment (eGFR below 30 mL/min/1.73 m2) or acute/chronic metabolic acidosis."
+      ],
+      "drug_interactions": [
+        "Carbonic anhydrase inhibitors may increase risk of lactic acidosis; drugs that reduce metformin clearance (e.g., ranolazine, cimetidine) may increase systemic exposure."
+      ],
+      "adverse_reactions": [
+        "Most common adverse reactions (>5%) are diarrhea, nausea/vomiting, flatulence, asthenia, indigestion, abdominal discomfort, and headache."
+      ],
+      "overdosage": [
+        "Overdose of metformin hydrochloride has occurred, including ingestion of amounts greater than 50 grams. Lactic acidosis has been reported; metformin is dialyzable."
+      ],
+      "mechanism_of_action": [
+        "Metformin decreases hepatic glucose production, decreases intestinal absorption of glucose, and improves insulin sensitivity."
+      ],
+      "clinical_pharmacology": [
+        "Absolute bioavailability of a 500 mg tablet given under fasting conditions is approximately 50% to 60%."
+      ]
+    }
+  ]
+}

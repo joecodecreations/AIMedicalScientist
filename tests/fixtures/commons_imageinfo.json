@@ -1,0 +1,99 @@
+{
+  "query": {
+    "pages": {
+      "101": {
+        "title": "File:Lung cancer histology.jpg",
+        "imageinfo": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Lung_cancer_histology.jpg",
+            "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Lung_cancer_histology.jpg/1200px-Lung_cancer_histology.jpg",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Lung_cancer_histology.jpg",
+            "mime": "image/jpeg",
+            "width": 1600,
+            "height": 1200,
+            "thumbwidth": 1200,
+            "thumbheight": 900,
+            "extmetadata": {
+              "LicenseShortName": {"value": "CC BY-SA 4.0"},
+              "LicenseUrl": {"value": "https://creativecommons.org/licenses/by-sa/4.0"},
+              "Artist": {"value": "<a href=\"https://commons.wikimedia.org/wiki/User:Pathologist\">Dr. Jane Path</a>"},
+              "ImageDescription": {"value": "<p>Micrograph showing <b>adenocarcinoma</b> of the lung.</p>"}
+            }
+          }
+        ]
+      },
+      "102": {
+        "title": "File:NSCLC diagram.svg",
+        "imageinfo": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/NSCLC_diagram.svg",
+            "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/NSCLC_diagram.svg/1200px-NSCLC_diagram.svg.png",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:NSCLC_diagram.svg",
+            "mime": "image/svg+xml",
+            "width": 800,
+            "height": 600,
+            "thumbwidth": 1200,
+            "thumbheight": 900,
+            "extmetadata": {
+              "LicenseShortName": {"value": "Public domain"},
+              "LicenseUrl": {"value": ""},
+              "Artist": {"value": "National Cancer Institute"},
+              "ImageDescription": {"value": "<span>Anatomical diagram of <i>NSCLC</i> staging.</span>"}
+            }
+          }
+        ]
+      },
+      "103": {
+        "title": "File:Tiny thumbnail.png",
+        "imageinfo": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Tiny_thumbnail.png",
+            "thumburl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Tiny_thumbnail.png",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Tiny_thumbnail.png",
+            "mime": "image/png",
+            "width": 250,
+            "height": 200,
+            "extmetadata": {
+              "LicenseShortName": {"value": "CC0"},
+              "Artist": {"value": "Author"}
+            }
+          }
+        ]
+      },
+      "104": {
+        "title": "File:Copyrighted scan.jpg",
+        "imageinfo": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Copyrighted_scan.jpg",
+            "thumburl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Copyrighted_scan.jpg",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Copyrighted_scan.jpg",
+            "mime": "image/jpeg",
+            "width": 1000,
+            "height": 800,
+            "extmetadata": {
+              "LicenseShortName": {"value": "Fair use"},
+              "Artist": {"value": "Journal"}
+            }
+          }
+        ]
+      },
+      "105": {
+        "title": "File:Small svg chart.svg",
+        "imageinfo": [
+          {
+            "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Small_svg_chart.svg",
+            "thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Small_svg_chart.svg/500px-Small_svg_chart.svg.png",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Small_svg_chart.svg",
+            "mime": "image/svg+xml",
+            "width": 450,
+            "height": 300,
+            "extmetadata": {
+              "LicenseShortName": {"value": "CC BY 4.0"},
+              "Artist": {"value": "Author"}
+            }
+          }
+        ]
+      }
+    }
+  }
+}

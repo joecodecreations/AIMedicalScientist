@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 185420
+    }
+  },
+  "results": [
+    {"safetyreportid": "10000001"}
+  ]
+}

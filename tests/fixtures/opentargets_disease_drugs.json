@@ -1,0 +1,60 @@
+{
+  "data": {
+    "disease": {
+      "name": "non-small cell lung carcinoma",
+      "drugAndClinicalCandidates": {
+        "count": 3,
+        "rows": [
+          {
+            "maxClinicalStage": "PHASE_3",
+            "drug": {
+              "id": "CHEMBL3353410",
+              "name": "OSIMERTINIB",
+              "drugType": "Small molecule",
+              "mechanismsOfAction": {
+                "rows": [
+                  {
+                    "mechanismOfAction": "EGFR inhibitor",
+                    "targets": [{"approvedSymbol": "EGFR"}]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "maxClinicalStage": "APPROVAL",
+            "drug": {
+              "id": "CHEMBL3353410",
+              "name": "Osimertinib",
+              "drugType": "Small molecule",
+              "mechanismsOfAction": {
+                "rows": [
+                  {
+                    "mechanismOfAction": "EGFR inhibitor",
+                    "targets": [{"approvedSymbol": "EGFR"}]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "maxClinicalStage": "PHASE_3",
+            "drug": {
+              "id": "CHEMBL1738797",
+              "name": "ALECTINIB",
+              "drugType": "Small molecule",
+              "mechanismsOfAction": {
+                "rows": [
+                  {
+                    "mechanismOfAction": "ALK inhibitor",
+                    "targets": [{"approvedSymbol": "ALK"}]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
