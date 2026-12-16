@@ -98,7 +98,7 @@ With [uv](https://docs.astral.sh/uv/): `uv venv && uv pip install -e .`
 .venv/bin/aims serve --open                             # web UI at http://127.0.0.1:8787
 ```
 
-A sample evidence-only report is in [reports/sample.pdf](reports/sample.pdf).
+A sample report (Migraine, written with a Grok subscription) is in [reports/sample.pdf](reports/sample.pdf).
 
 ## Two modes
 
