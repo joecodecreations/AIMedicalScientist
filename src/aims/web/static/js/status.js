@@ -4,7 +4,7 @@
  */
 
 import { api } from "./api.js";
-import { el, fmtNumber } from "./util.js";
+import { el, fmtNumber, modeLabel } from "./util.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -908,7 +908,7 @@ export function mount(container, { jobId }) {
           document.title = `Researching ${data.topic} — AIMS`;
         }
         if (data.mode) {
-          modeBadge.textContent = data.mode;
+          modeBadge.textContent = modeLabel(data.mode);
           modeBadge.className = `mode-badge mode-${data.mode}`;
         }
         if (data.provider_label) {
@@ -1140,7 +1140,7 @@ export function mount(container, { jobId }) {
         document.title = `Researching ${job.topic} — AIMS`;
       }
       if (job.mode) {
-        modeBadge.textContent = job.mode;
+        modeBadge.textContent = modeLabel(job.mode);
         modeBadge.className = `mode-badge mode-${job.mode}`;
       }
       if (job.started_at) {

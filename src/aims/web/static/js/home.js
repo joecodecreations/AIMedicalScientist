@@ -4,7 +4,7 @@
 
 import { api } from "./api.js";
 import { getActiveProvider, onProviderChange } from "./providers.js";
-import { el, fmtDate, fmtNumber } from "./util.js";
+import { el, fmtDate, fmtNumber, modeLabel } from "./util.js";
 
 const EXAMPLES = [
   { label: "Lung Cancer", mode: "medical" },
@@ -92,7 +92,7 @@ export function mount(container, params = {}) {
     maxlength: "200",
     required: true,
     autocomplete: "off",
-    placeholder: "Enter a disease, drug, gene, or biomedical topic…",
+    placeholder: "Enter a disease or condition, e.g. Migraine…",
     "aria-label": "Biomedical research topic",
   });
 
@@ -105,7 +105,7 @@ export function mount(container, params = {}) {
       dataset: { mode: "medical" },
       onClick: () => setMode("medical"),
     },
-    "Medical"
+    modeLabel("medical")
   );
 
   const researchBtn = el(
@@ -117,14 +117,30 @@ export function mount(container, params = {}) {
       dataset: { mode: "research" },
       onClick: () => setMode("research"),
     },
-    "Research"
+    modeLabel("research")
   );
 
   const modeSegment = el(
     "div",
-    { class: "segmented-control", role: "group", "aria-label": "Report mode" },
+    { class: "segmented-control", role: "group", "aria-label": "What is the report about?" },
     medicalBtn,
     researchBtn
+  );
+
+  const MODE_HINTS = {
+    medical:
+      "Disease report: symptoms, causes, diagnosis, treatments, trials and new research for a condition.",
+    research:
+      "Drug or gene report: how it works, uses, safety, approvals and studies for one drug, molecule or gene.",
+  };
+  const MODE_PLACEHOLDERS = {
+    medical: "Enter a disease or condition, e.g. Migraine…",
+    research: "Enter a drug, molecule or gene, e.g. Metformin…",
+  };
+  const modeHintEl = el(
+    "p",
+    { class: "mode-hint", id: "mode-hint", "aria-live": "polite" },
+    MODE_HINTS.medical
   );
 
   const submitBtn = el(
@@ -353,6 +369,7 @@ export function mount(container, params = {}) {
       el("div", { class: "command-input-wrap" }, topicInput),
       el("div", { class: "command-controls" }, modeSegment, submitBtn)
     ),
+    modeHintEl,
     formErrorEl,
     exampleRow,
     el("div", { class: "customize-wrap" }, customizeToggleBtn, customizePanel)
@@ -493,6 +510,8 @@ export function mount(container, params = {}) {
     researchBtn.classList.toggle("is-active", mode === "research");
     researchBtn.setAttribute("aria-pressed", String(mode === "research"));
     categoriesBlock.classList.toggle("hidden", mode !== "medical");
+    modeHintEl.textContent = MODE_HINTS[mode];
+    topicInput.setAttribute("placeholder", MODE_PLACEHOLDERS[mode]);
     if (changed) {
       loadSections(mode);
     }
@@ -726,7 +745,7 @@ export function mount(container, params = {}) {
       const badges = el(
         "div",
         { class: "report-card-badges" },
-        el("span", { class: `mode-badge mode-${report.mode}` }, report.mode),
+        el("span", { class: `mode-badge mode-${report.mode}` }, modeLabel(report.mode)),
         report.has_insights
           ? el("span", { class: "insights-chip" }, "AI insights")
           : null

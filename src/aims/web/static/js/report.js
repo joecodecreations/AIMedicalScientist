@@ -6,7 +6,7 @@
 import { api } from "./api.js";
 import { renderChart, renderKeyNumbers } from "./charts.js";
 import { createChat } from "./chat.js";
-import { el, fmtDate, fmtNumber } from "./util.js";
+import { el, fmtDate, fmtNumber, modeLabel as modeName } from "./util.js";
 
 const EVIDENCE_ORDER = {
   established: 0,
@@ -628,7 +628,7 @@ function createLightbox(mode, slug) {
 
 function buildHero(report, mode, slug, onOpenChat) {
   const heroImg = (report.images || []).find((img) => img.role === "hero" && img.filename);
-  const modeLabel = report.mode === "research" ? "Research" : "Medical";
+  const modeLabel = modeName(report.mode);
   const providerText =
     report.provider && report.provider !== "none"
       ? report.model

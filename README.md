@@ -117,6 +117,8 @@ A sample report (Migraine, written with a Grok subscription) is in [reports/samp
 
 ## Two modes
 
+In the app the two modes are labelled **Disease** (`--mode medical`) and **Drug or gene** (`--mode research`).
+
 | Mode | Use it for | Sections |
 |---|---|---|
 | **Medical** | An illness, medical condition or cancer | Overview, symptoms, diagnosis, typical causes, non-typical causes, known genetic markers, speculative genetic markers, symptomatic treatments, curative treatments, preventative measures, guidelines & systematic reviews, recent research, breakthroughs, emerging therapies, living with it, landmark studies, preprints, clinical trials |

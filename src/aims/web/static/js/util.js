@@ -360,3 +360,10 @@ export function renderMarkdown(mdString) {
 
   return frag;
 }
+
+/** Plain-language names for the two report types (internal keys stay "medical" / "research"). */
+export const MODE_LABELS = { medical: "Disease", research: "Drug or gene" };
+
+export function modeLabel(mode) {
+  return MODE_LABELS[mode] || "Report";
+}

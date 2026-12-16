@@ -1887,3 +1887,13 @@ main[tabindex="-1"]:focus,
 .library-view-all[hidden] {
   display: none;
 }
+
+/* One-line explanation of the selected report type, under the search bar. */
+.mode-hint {
+  margin: 12px auto 0;
+  max-width: 640px;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
