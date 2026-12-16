@@ -2,7 +2,7 @@
 
 ## An evidence-grounded research and healthcare report generator
 
-![A.I. Medical Scientist](images/header.jpg)
+![A.I. Medical Scientist](images/aims-banner.jpg)
 
 ## See it in action
 
