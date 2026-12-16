@@ -62,7 +62,7 @@ def test_web_index_health_categories_sections_and_security_headers(
         health = client.get("/api/health")
         assert health.status_code == 200
         assert health.json() == {"version": __version__, "desktop": False}
-        assert health.json()["version"] == "3.1.0"
+        assert health.json()["version"] == "3.2.0"
 
         monkeypatch.setenv("AIMS_DESKTOP", "1")
         health_desktop = client.get("/api/health")

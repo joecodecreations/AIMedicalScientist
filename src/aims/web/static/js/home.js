@@ -76,6 +76,8 @@ export function mount(container, params = {}) {
   let enrichEnabled = true;
 
   let allReports = [];
+  const libraryOnly = Boolean(params.scrollToLibrary);
+  const RECENT_LIMIT = 3;
   let libraryLoaded = false;
   let libraryError = null;
   let searchQuery = "";
@@ -381,6 +383,9 @@ export function mount(container, params = {}) {
   );
 
   // --- Library section ---
+  // "New report" (#/) shows the form plus the latest few reports; "Library" (#/library) is its
+  // own page listing every saved report.
+  const viewAllLink = el("a", { href: "#/library", class: "library-view-all", hidden: "" }, "");
   const libraryCountEl = el("span", { class: "library-count" }, "");
   const searchInput = el("input", {
     type: "search",
@@ -407,7 +412,11 @@ export function mount(container, params = {}) {
       el(
         "div",
         { class: "library-heading-group" },
-        el("h2", { id: "library-heading", class: "library-title" }, "Library"),
+        el(
+          libraryOnly ? "h1" : "h2",
+          { id: "library-heading", class: "library-title" },
+          libraryOnly ? "Library" : "Recent reports"
+        ),
         libraryCountEl
       ),
       el(
@@ -417,10 +426,13 @@ export function mount(container, params = {}) {
         searchInput
       )
     ),
-    libraryGrid
+    libraryGrid,
+    viewAllLink
   );
 
-  const pageWrap = el("div", { class: "home-view" }, heroSection, librarySection);
+  const pageWrap = libraryOnly
+    ? el("div", { class: "home-view library-view" }, librarySection)
+    : el("div", { class: "home-view" }, heroSection, librarySection);
   container.replaceChildren(pageWrap);
 
   // --- Helpers ---
@@ -656,7 +668,9 @@ export function mount(container, params = {}) {
           el(
             "p",
             { class: "library-empty-desc" },
-            "Enter a biomedical topic above or pick an example chip to generate your first evidence-grounded report."
+            libraryOnly
+              ? "Open New report to generate your first evidence-grounded report."
+              : "Enter a biomedical topic above or pick an example chip to generate your first evidence-grounded report."
           )
         )
       );
@@ -680,8 +694,15 @@ export function mount(container, params = {}) {
     }
 
     const frag = document.createDocumentFragment();
+    const shown = libraryOnly ? filtered : filtered.slice(0, RECENT_LIMIT);
+    if (!libraryOnly && filtered.length > shown.length) {
+      viewAllLink.textContent = `View all ${filtered.length} reports in the Library →`;
+      viewAllLink.removeAttribute("hidden");
+    } else {
+      viewAllLink.setAttribute("hidden", "");
+    }
 
-    for (const report of filtered) {
+    for (const report of shown) {
       const key = `${report.mode}/${report.slug}`;
       const href = `#/report/${encodeURIComponent(report.mode)}/${encodeURIComponent(report.slug)}`;
       const isConfirming = confirmingDeleteKey === key;
@@ -919,12 +940,6 @@ export function mount(container, params = {}) {
   loadSections(mode);
   loadCategories();
   loadReports();
-
-  if (params.scrollToLibrary) {
-    requestAnimationFrame(() => {
-      librarySection.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  }
 
   return () => {
     unmounted = true;

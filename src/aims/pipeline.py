@@ -972,12 +972,16 @@ async def run_report(
                 data={"stage": "insights", "label": "Synthesizing executive insights"},
             ),
         )
-        report.insights = await build_insights(report, provider)
+        # Insights and image placement are independent AI calls: run them together.
+        insights, _ = await asyncio.gather(
+            build_insights(report, provider),
+            assign_image_placements(report, provider) if report.images else asyncio.sleep(0),
+        )
+        report.insights = insights
     else:
         report.insights = fallback_insights(report)
-
-    if report.images:
-        await assign_image_placements(report, provider)
+        if report.images:
+            await assign_image_placements(report, provider)
 
     await _emit(
         on_event,

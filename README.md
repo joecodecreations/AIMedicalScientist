@@ -38,6 +38,21 @@ overburdened clinicians who could benefit from it. Language models plus plain en
 can carry that research to the people who need it. A model's memory is not a source, though, so
 version 2 retrieves the evidence first and makes the model cite it.
 
+## What's new in 3.2
+
+- **Much faster reports.** Every section now runs at the same time (up to 24 AI calls at once,
+  was 3), the Google AI subscription runs at `medium` reasoning effort instead of its slow default,
+  and the final insights and image-placement steps run together. Measured on the same machine:
+  Grok about 165 s → 76 s; Google AI (agy) about 15 min → 2 min 40 s. Tune with
+  `AIMS_CLI_CONCURRENCY`, `AIMS_CONCURRENCY` and `AIMS_EFFORT` (`low`, `medium`, `high`, `xhigh`).
+- **MCP server.** `aims mcp` lets other AI tools (Claude Code, Claude Desktop, Cursor, …) generate
+  reports, read and question saved reports, and query PubMed, ClinicalTrials.gov, FDA, NIH,
+  MedlinePlus, Open Targets and PubChem directly. See [docs/MCP.md](docs/MCP.md).
+- **Library is its own page.** "New report" shows the form and your three latest reports;
+  "Library" lists everything.
+- Transient AI-tool failures are retried automatically, and FDA approval lookups now find drugs
+  whose records lack openFDA annotations (for example semaglutide).
+
 ## What's new in 3.1
 
 - **New data sources**: US FDA drug approvals (**Drugs@FDA**), US federal research grants and annual funding trends (**NIH RePORTER**), plain-language patient guides (**MedlinePlus**), late-stage Phase 2/3 clinical pipeline tracking (**ClinicalTrials.gov**), and PubMed citation counts (**OpenAlex**).
@@ -181,10 +196,10 @@ works as the default when no in-app override is set.
 | `OPENAI_API_KEY` | Use OpenAI (default model `gpt-5`) |
 | `AIMS_PROVIDER` | `auto` (default), `anthropic`, `openai`, `grok-cli`, `claude-cli`, `gemini-cli`, `chatgpt-cli`, `mock`, `none`. `auto` picks Anthropic if its key is set, then OpenAI, otherwise evidence-only (CLI subscriptions are opt-in) |
 | `AIMS_MODEL` | Override the model (applies to both API and CLI providers) |
-| `AIMS_EFFORT` | Claude reasoning effort: `low`, `medium` (default), `high`, `max` |
+| `AIMS_EFFORT` | Reasoning effort for Claude (API) and the Google AI subscription: `low`, `medium` (default), `high`, `xhigh` |
 | `AIMS_OPENAI_BASE_URL` | Any OpenAI-compatible endpoint (xAI Grok, Ollama, OpenRouter, LM Studio) |
 | `AIMS_CLI_TIMEOUT` | Timeout in seconds for each subscription CLI call (default 300) |
-| `AIMS_CLI_CONCURRENCY` | Maximum concurrent subscription CLI subprocesses (default 3) |
+| `AIMS_CLI_CONCURRENCY` | Maximum concurrent subscription CLI subprocesses (default 24) |
 | `AIMS_NCBI_API_KEY`, `AIMS_NCBI_EMAIL` | Optional; raises the PubMed limit from 3 to 10 requests a second |
 | `AIMS_CONCURRENCY` | Sections processed at once (default 4) |
 
@@ -199,7 +214,7 @@ If you already pay for an AI subscription and have its CLI installed and signed 
 | `gemini-cli` | `agy` | Google AI (Antigravity) | Antigravity (`agy`) CLI installed and signed in |
 | `chatgpt-cli` | `codex` | ChatGPT Plus/Pro | OpenAI Codex (`codex`) CLI installed and signed in |
 
-Each report section is synthesized in its own isolated CLI call (throttled by `AIMS_CLI_CONCURRENCY`, default 2), so a full 11-section report typically takes a few minutes. Subscription CLIs are never chosen automatically in `auto` mode.
+Each report section is synthesized in its own isolated CLI call (throttled by `AIMS_CLI_CONCURRENCY`, default 24), so a full 18-section report typically takes one to three minutes. Subscription CLIs are never chosen automatically in `auto` mode.
 
 **Report defaults** live in [`aims.toml`](aims.toml): default topic and mode, sources per section,
 `enrich` (enrichment data: trends, Open Targets, FAERS, trials summary), `images` (Wikimedia

@@ -117,5 +117,6 @@ def create_provider(
             model=explicit_model,
             timeout=settings.cli_timeout,
             concurrency=settings.cli_concurrency,
+            effort=settings.effort,
         )
     return None

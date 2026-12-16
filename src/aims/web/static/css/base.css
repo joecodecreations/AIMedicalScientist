@@ -1865,3 +1865,25 @@ main[tabindex="-1"]:focus,
   outline: none;
   box-shadow: none;
 }
+
+/* Library as its own page, and the "view all" link under recent reports on the home page. */
+.library-view .library-section {
+  padding-top: 40px;
+}
+.library-view .library-title {
+  font-size: 36px;
+}
+.library-view-all {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent, #3ecfb2);
+  text-decoration: none;
+}
+.library-view-all:hover {
+  text-decoration: underline;
+}
+.library-view-all[hidden] {
+  display: none;
+}

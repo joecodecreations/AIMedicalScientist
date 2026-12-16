@@ -5,6 +5,21 @@ All notable changes to **A.I. Medical Scientist (AIMS)** are documented in this 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.0] - 2026-12-16
+
+### Added
+- **MCP server** (`aims mcp`, stdio or `--http`): 13 tools for generating reports, reading and questioning saved reports, and querying the underlying data sources. Documented in `docs/MCP.md`.
+- **Library page** at `#/library`; the home page now shows the three most recent reports with a link to the full library.
+- `effort` is passed to subscription CLIs that support it (Google AI / `agy`), default `medium`.
+
+### Changed
+- Default `concurrency` and `cli_concurrency` raised to 24 so all sections fetch and synthesize at once (previously 4 and 3).
+- Executive insights and image placement run concurrently.
+- Non-zero CLI exits are retried up to twice with a short backoff.
+
+### Fixed
+- Drugs@FDA lookups fall back to product fields when a record has no `openfda` block.
+
 ## [3.1.0] - 2026-12-15
 
 ### Added

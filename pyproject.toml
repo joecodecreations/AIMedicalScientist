@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aims"
-version = "3.1.0"
+version = "3.2.0"
 description = "A.I. Medical Scientist — evidence-grounded biomedical research and report generator"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -33,6 +33,7 @@ dependencies = [
     "openai>=1.60,<3.0",
     "fastapi>=0.115,<1.0",
     "uvicorn>=0.30,<1.0",
+    "mcp>=1.2",
 ]
 
 [project.optional-dependencies]

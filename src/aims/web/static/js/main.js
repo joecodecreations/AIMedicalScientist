@@ -213,16 +213,14 @@ async function handleRoute() {
 
   updateNavActive(route);
 
-  if (!route.params?.scrollToLibrary) {
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
+  window.scrollTo({ top: 0, behavior: "instant" });
 
   if (route.name === "home") {
-    document.title = "AIMS — AI Medical Scientist";
+    document.title = route.params.scrollToLibrary
+      ? "Library — AIMS"
+      : "AIMS — AI Medical Scientist";
     currentCleanup = mountHome(mainEl, route.params);
-    if (!route.params.scrollToLibrary) {
-      focusViewHeading(mainEl);
-    }
+    focusViewHeading(mainEl);
     return;
   }
 

@@ -172,7 +172,13 @@ class DrugsFDAClient:
         if not clean:
             return []
 
-        for field in ("openfda.generic_name", "openfda.brand_name"):
+        # Some records carry no ``openfda`` block (e.g. semaglutide), so fall back to product fields.
+        for field in (
+            "openfda.generic_name",
+            "openfda.brand_name",
+            "products.active_ingredients.name",
+            "products.brand_name",
+        ):
             params = {
                 "search": f'{field}:"{clean}"',
                 "limit": str(fetch_limit),

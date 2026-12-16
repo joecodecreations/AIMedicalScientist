@@ -55,9 +55,9 @@ class Settings(BaseSettings):
     ncbi_api_key: str | None = None
     ncbi_email: str | None = None
 
-    concurrency: int = Field(default=4, ge=1, le=32)
+    concurrency: int = Field(default=24, ge=1, le=32)
     cli_timeout: int = Field(default=300, ge=1)
-    cli_concurrency: int = Field(default=3, ge=1, le=16)
+    cli_concurrency: int = Field(default=24, ge=1, le=32)
     cache_dir: Path = Path("data/cache")
     data_dir: Path = Path("data")
     cache_ttl_days: int = Field(default=7, ge=0)

@@ -565,6 +565,26 @@ def serve(
     uvicorn.run("aims.web.app:app", host=host, port=port)
 
 
+@app.command()
+def mcp(
+    http: Annotated[
+        bool,
+        typer.Option(
+            "--http/--no-http",
+            help="Serve over Streamable HTTP instead of stdio.",
+        ),
+    ] = False,
+    port: Annotated[
+        int,
+        typer.Option("--port", min=1, max=65535, help="Bind port for HTTP mode."),
+    ] = 8790,
+) -> None:
+    """Run the AIMS MCP server so other AI tools can use it."""
+    from aims.mcp_server import run_server
+
+    run_server(http=http, port=port)
+
+
 @app.command(name="app")
 def desktop_app(
     debug: Annotated[

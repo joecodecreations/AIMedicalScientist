@@ -6,6 +6,7 @@ import asyncio
 import contextlib
 import json
 import os
+import random
 import re
 import shutil
 import sys
@@ -29,6 +30,14 @@ _SEMAPHORE: asyncio.Semaphore | None = None
 _SEMAPHORE_LIMIT: int | None = None
 
 
+_CLI_EFFORTS = frozenset({"low", "medium", "high", "xhigh"})
+_TRANSIENT_RETRIES = 2
+
+
+class _TransientCLIError(LLMError):
+    """A CLI run that exited non-zero; usually worth one or two more tries."""
+
+
 @dataclass(frozen=True, slots=True)
 class CLITool:
     """Declarative specification for a supported subscription AI CLI."""
@@ -45,6 +54,7 @@ class CLITool:
     prompt_file_flag: str | None = None
     cwd_flag: str | None = None
     output_file_flag: str | None = None
+    effort_flag: str | None = None
     install_hint: str = ""
 
 
@@ -95,6 +105,7 @@ CLI_TOOLS: dict[str, CLITool] = {
         prompt_mode="argv_flag",
         prompt_flag="--print",
         model_flag="--model",
+        effort_flag="--effort",
         base_args=(
             "--output-format",
             "text",
@@ -257,6 +268,7 @@ class CLIProvider:
         model: str | None = None,
         timeout: int = 300,
         concurrency: int = 2,
+        effort: str | None = None,
     ) -> None:
         if provider_name not in CLI_TOOLS:
             raise ValueError(
@@ -270,6 +282,8 @@ class CLIProvider:
         self.model = explicit or f"{self._tool.binary} default"
         self.timeout = max(1, int(timeout))
         self.concurrency = max(1, int(concurrency))
+        cleaned_effort = (effort or "").strip().lower()
+        self.effort = cleaned_effort if cleaned_effort in _CLI_EFFORTS else None
 
     def _resolve_binary(self) -> str:
         resolved = resolve_cli_binary(self._tool.binary)
@@ -319,12 +333,28 @@ class CLIProvider:
         if self._explicit_model:
             argv.extend([tool.model_flag, self._explicit_model])
 
+        if tool.effort_flag and self.effort:
+            argv.extend([tool.effort_flag, self.effort])
+
         if tool.trailing_args:
             argv.extend(tool.trailing_args)
 
         return argv, stdin_bytes, output_file
 
     async def _invoke(self, prompt: str) -> str:
+        """Run the CLI, retrying transient failures (a busy backend, a dropped start)."""
+        last_exc: LLMError | None = None
+        for attempt in range(_TRANSIENT_RETRIES + 1):
+            try:
+                return await self._invoke_once(prompt)
+            except _TransientCLIError as exc:
+                last_exc = exc
+                if attempt < _TRANSIENT_RETRIES:
+                    await asyncio.sleep(1.5 * (attempt + 1) + random.uniform(0, 1.5))
+        assert last_exc is not None
+        raise last_exc
+
+    async def _invoke_once(self, prompt: str) -> str:
         binary_path = self._resolve_binary()
         semaphore = _get_semaphore(self.concurrency)
 
@@ -376,7 +406,7 @@ class CLIProvider:
                 if proc.returncode != 0:
                     tail = stderr_text.strip()[-STDERR_TAIL_CHARS:]
                     detail = f": {tail}" if tail else ""
-                    raise LLMError(
+                    raise _TransientCLIError(
                         f"{self.name} ({self._tool.binary}) exited with status "
                         f"{proc.returncode}{detail}"
                     )
